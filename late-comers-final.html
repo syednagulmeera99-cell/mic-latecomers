@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="theme-color" content="#0a0a18"/>
+<title>Late Comers Entry — DVR &amp; Dr.HS MIC College</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=Merriweather:wght@700;900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+  import { getFirestore, collection, addDoc, getDocs, deleteDoc, updateDoc, doc, query, where, serverTimestamp }
+    from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+  const firebaseConfig={
+    apiKey:"AIzaSyAS4F44th-jr4uQBwYkbgBgbuugPYlcUJk",
+    authDomain:"mic-late-comers.firebaseapp.com",
+    projectId:"mic-late-comers",
+    storageBucket:"mic-late-comers.firebasestorage.app",
+    messagingSenderId:"578055805766",
+    appId:"1:578055805766:web:175eeec9bfefc9d57b6347"
+  };
+  const app=initializeApp(firebaseConfig);
+  const db=getFirestore(app);
+  window._db=db;
+  window._fbModules={collection,addDoc,getDocs,deleteDoc,updateDoc,doc,query,where,serverTimestamp};
+  window._firebaseReady=true;
+  document.dispatchEvent(new Event('firebaseReady'));
+</script>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+:root{
+  --cblue:#1a237e;--cred:#c0392b;--cgold:#f5a623;--cgreen:#217346;
+  --dark:#0a0a18;--card:#11112a;--text:#f0f0ff;--muted:#8888aa;
+  --success:#00e676;--error:#ff5252;--bdr:rgba(255,255,255,.1);
+  --xl-green:#217346;--xl-g2:#185c37;--xl-bdr:#c6d4c9;
+  --dup-bg:#fff3cd;--dup-bd:#e6a817;
+  --week-bg:#fde8e8;--week-bd:#c0392b;
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bot:env(safe-area-inset-bottom,0px);
+  --safe-l:env(safe-area-inset-left,0px);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--dark);color:var(--text);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:var(--safe-top);}
+body::before,body::after{content:'';position:fixed;border-radius:50%;filter:blur(90px);opacity:.11;pointer-events:none;z-index:0;animation:blb 9s ease-in-out infinite alternate;}
+body::before{width:500px;height:500px;background:radial-gradient(circle,#c0392b,#1a237e);top:-180px;left:-80px;}
+body::after{width:420px;height:420px;background:radial-gradient(circle,#2b86c5,#1a6b3a);bottom:-120px;right:-80px;animation-delay:-4s;}
+@keyframes blb{from{transform:translate(0,0)scale(1);}to{transform:translate(30px,20px)scale(1.04);}}
+
+/* ══ COLLEGE HEADER ══ */
+.clg-header{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,#f7f9ff,#eef2ff,#f0f8ff);border-bottom:3px solid var(--cred);box-shadow:0 2px 20px rgba(26,35,126,.18);}
+.naac-bar{background:var(--cred);color:#fff;text-align:right;padding:3px 14px;font-size:.63rem;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;}
+.clg-main{display:flex;align-items:center;padding:8px 14px;gap:12px;}
+.clg-logo{flex-shrink:0;width:58px;height:58px;}
+.clg-text{flex:1;}
+.clg-top{font-size:.68rem;font-weight:800;color:var(--cred);letter-spacing:.5px;line-height:1.2;}
+.clg-name{font-family:'Merriweather',serif;font-size:clamp(.88rem,2.4vw,1.2rem);font-weight:900;color:var(--cblue);line-height:1.15;letter-spacing:-.2px;}
+.clg-name em{color:var(--cred);font-style:normal;}
+.clg-auto{font-size:.59rem;font-weight:800;color:var(--cred);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.clg-right{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;}
+.hd-live{background:var(--cred);color:#fff;font-size:.6rem;font-weight:800;padding:2px 8px;border-radius:12px;letter-spacing:.8px;text-transform:uppercase;}
+.hd-btn{background:var(--cblue);color:#fff;border:none;padding:5px 12px;border-radius:6px;cursor:pointer;font-size:.72rem;font-weight:700;transition:all .18s;min-height:31px;-webkit-appearance:none;font-family:'DM Sans',sans-serif;}
+.hd-btn:hover{background:#303f9f;}
+
+/* ══ HERO ══ */
+.hero{position:relative;z-index:1;text-align:center;padding:38px 20px 20px;}
+.hero-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(26,35,126,.14);border:1.5px solid rgba(26,35,126,.3);border-radius:30px;padding:4px 14px;font-size:.7rem;font-weight:700;color:#9fa8da;letter-spacing:.4px;margin-bottom:14px;}
+.hero h1{font-family:'Merriweather',serif;font-size:clamp(1.4rem,4.5vw,2.2rem);font-weight:900;color:#fff;text-shadow:0 2px 20px rgba(0,0,0,.5);margin-bottom:5px;line-height:1.2;}
+.hero h1 em{color:var(--cgold);font-style:normal;}
+.hero-sub{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;color:var(--cred);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:9px;}
+.hero p{color:var(--muted);font-size:.88rem;max-width:420px;margin:0 auto;line-height:1.6;}
+.hero-date{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:30px;padding:5px 14px;font-size:.75rem;color:var(--muted);}
+.hero-date strong{color:var(--cgold);}
+
+/* ══ FORM ══ */
+.form-wrap{position:relative;z-index:1;max-width:600px;margin:0 auto 52px;padding:0 max(14px,calc(var(--safe-l)+10px));}
+.form-card{background:var(--card);border:1.5px solid rgba(26,35,126,.4);border-radius:20px;padding:28px 22px;box-shadow:0 20px 70px rgba(0,0,0,.5);position:relative;overflow:hidden;}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--cred),var(--cblue),var(--cgold),var(--cred));background-size:300%;animation:shim 5s linear infinite;}
+@keyframes shim{0%{background-position:0%;}100%{background-position:300%;}}
+.form-title{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:800;color:#fff;margin-bottom:20px;text-align:center;letter-spacing:.5px;}
+.form-title strong{color:var(--cgold);}
+
+.fg{margin-bottom:17px;opacity:0;transform:translateY(12px);animation:fin .4s ease forwards;}
+.fg:nth-child(1){animation-delay:.04s}.fg:nth-child(2){animation-delay:.09s}.fg:nth-child(3){animation-delay:.14s}.fg:nth-child(4){animation-delay:.19s}.fg:nth-child(5){animation-delay:.24s}.fg:nth-child(6){animation-delay:.29s}
+@keyframes fin{to{opacity:1;transform:translateY(0);}}
+label{display:flex;align-items:center;gap:6px;font-size:.71rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#9fa8da;margin-bottom:7px;}
+label .dot{width:5px;height:5px;border-radius:50%;background:var(--cred);flex-shrink:0;}
+label .req{color:var(--cgold);margin-left:1px;}
+input,select{width:100%;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:10px;padding:13px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:16px;outline:none;transition:all .2s;appearance:none;-webkit-appearance:none;-webkit-box-shadow:none;}
+input:focus,select:focus{border-color:var(--cblue);background:rgba(26,35,126,.1);box-shadow:0 0 0 3px rgba(26,35,126,.2);}
+input::placeholder{color:var(--muted);opacity:.55;}
+select option{background:#1a1a2e;color:#fff;}
+.sw{position:relative;}.sw::after{content:'▾';position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:440px){.row2{grid-template-columns:1fr;}}
+.sub-btn{width:100%;margin-top:8px;padding:15px;background:linear-gradient(135deg,var(--cred),#8b1a1a,var(--cblue));background-size:200%;border:none;border-radius:12px;color:#fff;font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;cursor:pointer;transition:all .3s;letter-spacing:.5px;animation:fin .5s .35s ease forwards;opacity:0;min-height:50px;-webkit-appearance:none;}
+.sub-btn:hover{background-position:right;transform:translateY(-2px);box-shadow:0 12px 36px rgba(192,57,43,.4);}
+.sub-btn:active{transform:translateY(0);opacity:.85;}
+.sub-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+
+.suc{display:none;text-align:center;padding:20px 0;}
+.suc.show{display:block;}
+.suc-ic{font-size:60px;margin-bottom:12px;animation:bnc .55s cubic-bezier(.34,1.56,.64,1);}
+@keyframes bnc{from{transform:scale(0);opacity:0;}to{transform:scale(1);opacity:1;}}
+.suc h2{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800;color:var(--success);margin-bottom:6px;}
+.suc p{color:var(--muted);font-size:.86rem;margin-bottom:16px;}
+.sub-again{background:transparent;border:1.5px solid var(--cblue);color:#9fa8da;padding:11px 24px;border-radius:10px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.88rem;min-height:44px;-webkit-appearance:none;}
+
+/* ══ QR ══ */
+.qr-sec{position:relative;z-index:1;text-align:center;padding-bottom:44px;}
+.qr-card{display:inline-block;background:var(--card);border:1.5px solid rgba(26,35,126,.4);border-radius:18px;padding:20px 26px;box-shadow:0 8px 36px rgba(0,0,0,.35);}
+.qr-card h4{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;color:var(--cgold);margin-bottom:10px;}
+#qrcode{display:flex;justify-content:center;}
+#qrcode canvas,#qrcode img{border-radius:8px;}
+.qr-url{margin-top:8px;font-size:.66rem;color:var(--muted);word-break:break-all;max-width:220px;}
+
+/* ══ TOAST ══ */
+.toast{position:fixed;bottom:max(22px,calc(var(--safe-bot)+10px));left:50%;transform:translateX(-50%) translateY(120px);padding:12px 22px;border-radius:40px;font-weight:600;font-size:.84rem;display:flex;align-items:center;gap:8px;z-index:9999;transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;box-shadow:0 6px 28px rgba(0,0,0,.35);max-width:92vw;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.success{background:linear-gradient(135deg,#00c853,#00e676);color:#003300;}
+.toast.error{background:linear-gradient(135deg,#c0392b,#e74c3c);color:#fff;}
+
+/* ══ MODAL ══ */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:200;align-items:center;justify-content:center;padding:16px;}
+.modal-ov.open{display:flex;}
+.modal{background:var(--card);border:1.5px solid rgba(26,35,126,.5);border-radius:20px;padding:28px 22px;width:100%;max-width:340px;position:relative;animation:mIn .32s cubic-bezier(.34,1.56,.64,1);}
+@keyframes mIn{from{transform:scale(.84);opacity:0;}to{transform:scale(1);opacity:1;}}
+.modal h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;color:#fff;margin-bottom:5px;}
+.modal h3 em{color:var(--cgold);font-style:normal;}
+.modal p{color:var(--muted);font-size:.77rem;margin-bottom:16px;}
+.mc{position:absolute;top:11px;right:13px;background:none;border:none;color:var(--muted);font-size:1.2rem;cursor:pointer;padding:4px;min-width:32px;min-height:32px;}
+.mbtn{width:100%;padding:13px;background:linear-gradient(135deg,var(--cblue),var(--cred));border:none;border-radius:10px;color:#fff;font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;margin-top:11px;min-height:46px;-webkit-appearance:none;}
+.mbtn:active{opacity:.8;}
+.mbtn.danger{background:linear-gradient(135deg,#c0392b,#8b1a1a);}
+.mbtn.cancel{background:rgba(255,255,255,.08);}
+.mf{margin-bottom:13px;}
+.mf label{font-size:.7rem;letter-spacing:.5px;font-weight:700;color:#9fa8da;text-transform:uppercase;margin-bottom:6px;display:block;}
+#modal-err{color:var(--error);font-size:.75rem;min-height:15px;margin-top:3px;}
+.del-preview{background:rgba(255,255,255,.05);border-radius:8px;padding:10px;margin-top:8px;font-size:.78rem;color:#ccc;line-height:1.7;}
+
+/* ══ EXCEL ADMIN ══ */
+#admin-sec{display:none;}
+#admin-sec.show{display:block;}
+.xl-shell{background:#fff;min-height:calc(100vh - 72px);display:flex;flex-direction:column;position:relative;z-index:1;overflow:hidden;}
+.xl-tbar{background:var(--xl-green);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 11px;height:33px;position:relative;flex-shrink:0;}
+.xl-wbs{display:flex;gap:6px;align-items:center;}
+.xl-wb{width:13px;height:13px;border-radius:50%;border:none;cursor:pointer;flex-shrink:0;font-size:0;}
+.xl-wb.c{background:#ff5f57;}.xl-wb.m{background:#febc2e;}.xl-wb.x{background:#28c840;}
+.xl-tc{position:absolute;left:50%;transform:translateX(-50%);font-size:.71rem;font-weight:700;opacity:.92;font-family:'Syne',sans-serif;white-space:nowrap;max-width:52%;overflow:hidden;text-overflow:ellipsis;}
+.xl-tr{font-size:.61rem;opacity:.6;}
+.xl-rtabs{background:var(--xl-g2);display:flex;padding:0 5px;flex-shrink:0;overflow-x:auto;}
+.xl-rtabs::-webkit-scrollbar{display:none;}
+.xl-rtab{background:transparent;border:none;border-bottom:2px solid transparent;color:rgba(255,255,255,.78);font-family:'DM Sans',sans-serif;font-size:.7rem;padding:5px 10px;cursor:pointer;white-space:nowrap;min-height:29px;-webkit-appearance:none;}
+.xl-rtab.on{color:#fff;background:rgba(255,255,255,.15);border-bottom-color:#fff;}
+.xl-rbar{background:#f3f3f3;border-bottom:1px solid #d4d4d4;display:flex;align-items:center;gap:1px;padding:2px 5px;flex-shrink:0;overflow-x:auto;}
+.xl-rbar::-webkit-scrollbar{height:3px;}.xl-rbar::-webkit-scrollbar-thumb{background:#ccc;}
+.xl-rbtn{display:flex;flex-direction:column;align-items:center;gap:1px;background:transparent;border:1px solid transparent;border-radius:3px;padding:4px 5px;cursor:pointer;font-size:.55rem;color:#3d3d3d;min-width:43px;flex-shrink:0;transition:all .15s;font-family:'DM Sans',sans-serif;-webkit-appearance:none;min-height:39px;}
+.xl-rbtn:hover,.xl-rbtn:active{background:#dceee3;border-color:#b8d4c2;}
+.xl-rbtn.g{color:var(--xl-green);font-weight:700;}
+.xl-rbtn .ri{font-size:.96rem;line-height:1;}
+.xl-rdiv{width:1px;height:27px;background:#d4d4d4;margin:0 2px;flex-shrink:0;}
+
+/* Legend */
+.xl-leg{background:#fffde7;border-bottom:1px solid #f9ca24;padding:3px 11px;display:flex;align-items:center;gap:11px;flex-shrink:0;overflow-x:auto;flex-wrap:wrap;}
+.xl-leg::-webkit-scrollbar{display:none;}
+.li{display:flex;align-items:center;gap:4px;font-size:.63rem;font-weight:600;color:#555;white-space:nowrap;}
+.lb{width:11px;height:11px;border-radius:2px;flex-shrink:0;}
+.lb-dup{background:var(--dup-bg);border:1px solid var(--dup-bd);}
+.lb-week{background:var(--week-bg);border:1px solid var(--week-bd);}
+.lb-abs{background:#e8f4fd;border:1px solid #2980b9;}
+.lb-wrn{background:#fef9e7;border:1px solid #f39c12;}
+
+/* Filter bar */
+.xl-fb{background:#eaf4ee;border-bottom:1px solid #c5dccb;padding:5px 8px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;flex-shrink:0;}
+.fl{font-size:.66rem;color:#1a6636;font-weight:700;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap;}
+.xl-fb input,.xl-fb select{background:#fff;border:1px solid #b6d0be;border-radius:3px;padding:4px 8px;font-size:14px;color:#222;outline:none;font-family:'DM Sans',sans-serif;-webkit-appearance:none;appearance:none;min-height:31px;}
+.xl-fb input.di{min-width:115px;}.xl-fb select{min-width:105px;}
+.xl-ap{background:var(--xl-green);color:#fff;border:none;border-radius:3px;padding:5px 12px;font-size:.7rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;min-height:31px;-webkit-appearance:none;}
+.xl-ap:active{background:var(--xl-g2);}
+.dm-btn{background:rgba(33,115,70,.15);color:var(--xl-green);border:1px solid rgba(33,115,70,.35);border-radius:3px;padding:4px 9px;font-size:.67rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;min-height:31px;white-space:nowrap;-webkit-appearance:none;}
+.dm-btn:hover{background:rgba(33,115,70,.25);}
+#rng-grp{display:none;align-items:center;gap:5px;}
+#rng-grp.show{display:flex;}
+#sgl-grp{display:flex;align-items:center;gap:5px;}
+#sgl-grp.hide{display:none;}
+
+/* Stats */
+.xl-stats{background:#e3f2e8;border-bottom:1px solid #c5dccb;padding:3px 10px;display:flex;gap:11px;align-items:center;flex-wrap:wrap;flex-shrink:0;overflow-x:auto;}
+.xl-stats::-webkit-scrollbar{display:none;}
+.stt{font-size:.66rem;color:#555;white-space:nowrap;}.stv{font-size:.74rem;font-weight:700;color:var(--xl-green);margin-left:4px;}
+.dp-badge{background:#e6a817;color:#fff;font-size:.59rem;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:5px;}
+.wk-badge{background:var(--cred);color:#fff;font-size:.59rem;font-weight:700;padding:1px 6px;border-radius:10px;margin-left:4px;}
+
+/* Formula bar */
+.xl-fxbar{background:#f7f7f7;border-bottom:1px solid #d8d8d8;display:flex;align-items:center;height:24px;flex-shrink:0;}
+.xl-nb{width:74px;padding:0 7px;font-size:.68rem;font-weight:700;color:var(--xl-green);border-right:1px solid #d8d8d8;white-space:nowrap;}
+.xl-fx{font-size:.72rem;color:#999;padding:0 5px;font-style:italic;}
+.xl-fv{font-size:.68rem;color:#333;padding:0 7px;flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;}
+
+/* Grid */
+.xl-gw{flex:1;overflow:auto;background:#fff;-webkit-overflow-scrolling:touch;}
+.xl-gw::-webkit-scrollbar{width:8px;height:8px;}
+.xl-gw::-webkit-scrollbar-track{background:#f2f2f2;}
+.xl-gw::-webkit-scrollbar-thumb{background:#bbb;border-radius:5px;}
+table.xls{border-collapse:collapse;font-family:'DM Sans',sans-serif;font-size:.73rem;width:max-content;min-width:100%;}
+tr.xl-cr th{background:#f2f2f2;border:1px solid var(--xl-bdr);padding:2px 4px;text-align:center;font-size:.61rem;font-weight:600;color:#555;position:sticky;top:0;z-index:12;min-width:31px;user-select:none;}
+tr.xl-cr th.co{background:#e8e8e8;width:29px;min-width:29px;}
+tr.xl-hr th{background:#d9ead3;border:1px solid var(--xl-bdr);padding:6px 9px;text-align:left;font-size:.66rem;font-weight:700;color:#1a5c37;position:sticky;top:20px;z-index:11;white-space:nowrap;letter-spacing:.3px;text-transform:uppercase;cursor:pointer;user-select:none;}
+tr.xl-hr th:hover{background:#c5dfc0;}
+tr.xl-hr th.rn{text-align:center;width:29px;min-width:29px;background:#d9ead3;}
+tr.xl-hr th.ach{text-align:center;min-width:85px;}
+.sa{margin-left:2px;opacity:.38;font-size:.57rem;}
+.xls tbody tr{cursor:pointer;transition:background .08s;}
+.xls tbody tr:hover td{background:#ecf7ef !important;}
+.xls tbody tr.sel td{background:#c6efce !important;}
+.xls tbody tr.sel td.rn{background:#a8dfb8 !important;color:#0d4422;font-weight:700;}
+.xls tbody tr.dup-r td{background:var(--dup-bg) !important;border-color:var(--dup-bd);}
+.xls tbody tr.dup-r:hover td{background:#ffe9a0 !important;}
+.xls tbody tr.wk-r td{background:var(--week-bg) !important;border-color:var(--week-bd);}
+.xls tbody tr.wk-r:hover td{background:#fbd0d0 !important;}
+td.rn{background:#f4f4f4;border:1px solid var(--xl-bdr);text-align:center;color:#888;font-size:.62rem;font-weight:600;padding:4px 2px;min-width:29px;width:29px;position:sticky;left:0;z-index:5;user-select:none;}
+td.xlc{border:1px solid var(--xl-bdr);padding:5px 9px;color:#1a1a1a;background:#fff;white-space:nowrap;}
+.xls tbody tr:nth-child(even) td.xlc{background:#f6fbf8;}
+.xls tbody tr.dup-r td.xlc,.xls tbody tr.wk-r td.xlc{background:inherit !important;}
+td.xlc.MECH{color:#a06220;font-weight:700;}td.xlc.EEE{color:#6a3fa0;font-weight:700;}
+td.xlc.ECE{color:#9c1a6e;font-weight:700;}td.xlc.CSE{color:#0b6fa0;font-weight:700;}
+td.xlc.IT{color:#c0392b;font-weight:700;}td.xlc.BED{color:#1a6b5e;font-weight:700;}
+td.xlc.AIML{color:#e67e22;font-weight:700;}td.xlc.AIDS{color:#8e44ad;font-weight:700;}
+td.xlc.CIVIL{color:#1a7a3b;font-weight:700;}td.xlc.MBA{color:#c0392b;font-weight:700;}
+td.xlc.MCA{color:#2471a3;font-weight:700;}td.xlc.DIPLOMA{color:#555;font-weight:700;}
+td.xlc.y1{color:#217346;}td.xlc.y2{color:#1565c0;}td.xlc.y3{color:#6a1b9a;}td.xlc.y4{color:#e65100;}
+td.xlc.ht{font-family:monospace;font-weight:700;color:#217346;font-size:.7rem;}
+td.xlc.ts{font-size:.66rem;color:#777;}td.xlc.dt{font-size:.64rem;color:#aaa;}
+
+/* Status cell */
+td.xlc.sc select{background:transparent;border:none;padding:2px 3px;font-size:.71rem;font-weight:700;cursor:pointer;border-radius:4px;outline:none;min-height:auto;width:auto;font-family:'DM Sans',sans-serif;}
+.s-late{color:#e67e22;background:#fef9e7 !important;}
+.s-absent{color:#2980b9;background:#e8f4fd !important;}
+.s-warned{color:#e67e22;background:#fef0e6 !important;}
+.s-present{color:#27ae60;background:#eafaf1 !important;}
+
+/* Action cell */
+.ac{display:flex;align-items:center;gap:3px;justify-content:center;}
+.del-btn{background:#fdecea;border:1px solid #e74c3c;color:#c0392b;border-radius:4px;padding:3px 7px;font-size:.67rem;font-weight:700;cursor:pointer;-webkit-appearance:none;transition:all .15s;white-space:nowrap;}
+.del-btn:hover,.del-btn:active{background:#e74c3c;color:#fff;}
+
+.xl-empty{text-align:center;padding:44px 20px;color:#aaa;font-size:.77rem;}
+.xl-empty span{font-size:32px;display:block;margin-bottom:10px;}
+.xl-lm{text-align:center;padding:44px;color:#999;font-size:.76rem;}
+.xsp{display:inline-block;width:17px;height:17px;border:3px solid #ddd;border-top-color:var(--xl-green);border-radius:50%;animation:spin .75s linear infinite;vertical-align:middle;margin-right:7px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+.xl-tabs{background:#f2f2f2;border-top:1px solid #d4d4d4;display:flex;align-items:flex-end;padding:0 8px;height:24px;gap:3px;flex-shrink:0;overflow-x:auto;}
+.xl-tabs::-webkit-scrollbar{display:none;}
+.xl-st{padding:3px 10px;font-size:.66rem;font-family:'DM Sans',sans-serif;border-radius:3px 3px 0 0;border:1px solid #ccc;border-bottom:none;cursor:pointer;font-weight:700;white-space:nowrap;}
+.xl-st.on{background:var(--xl-green);color:#fff;border-color:var(--xl-g2);}
+.xl-st.off{background:#e4e4e4;color:#777;}
+.xl-sb{background:var(--xl-green);color:rgba(255,255,255,.85);font-size:.63rem;padding:2px 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;flex-wrap:wrap;gap:3px;padding-bottom:max(2px,calc(var(--safe-bot) - 6px));}
+.xl-sb b{color:#fff;}
+
+/* ══ RESPONSIVE ══ */
+@media(max-width:600px){
+  .clg-name{font-size:.88rem;}.clg-main{padding:6px 11px;gap:9px;}.clg-logo{width:48px;height:48px;}
+  .hero{padding:28px 13px 16px;}.hero h1{font-size:1.25rem;}
+  .form-card{padding:20px 14px;}.form-wrap{padding:0 11px;}
+  .xl-fb{padding:4px 6px;gap:4px;}.xl-rbar{padding:2px 3px;}.xl-rbtn{min-width:37px;padding:3px 4px;}
+  tr.xl-hr th{font-size:.6rem;padding:5px 6px;}td.xlc{padding:4px 6px;font-size:.69rem;}
+  .xl-tc{display:none;}
+}
+@media(max-width:360px){.clg-name{font-size:.78rem;}.form-card{padding:16px 12px;}}
+@supports(-webkit-touch-callout:none){input,select{font-size:16px !important;}}
+@media(pointer:fine){.xl-gw::-webkit-scrollbar{width:10px;height:10px;}}
+</style>
+</head>
+<body>
+
+<!-- ══ COLLEGE LETTERHEAD HEADER ══ -->
+<div class="clg-header">
+  <div class="naac-bar">⭐ Accredited with NAAC 'A+' Grade</div>
+  <div class="clg-main">
+    <!-- Inline SVG college emblem -->
+    <svg class="clg-logo" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="60" cy="60" r="56" fill="#ffffff" stroke="#1a237e" stroke-width="3"/>
+      <circle cx="60" cy="60" r="44" fill="#f0f4ff" stroke="#c0392b" stroke-width="1.5"/>
+      <!-- Top arrow - Education (blue) -->
+      <polygon points="60,16 72,32 65,32 65,48 55,48 55,32 48,32" fill="#1a237e"/>
+      <!-- Left arrow - Symbiosis (red) -->
+      <polygon points="16,60 32,48 32,55 48,55 48,65 32,65 32,72" fill="#c0392b"/>
+      <!-- Right arrow - Industry (gold) -->
+      <polygon points="104,60 88,72 88,65 72,65 72,55 88,55 88,48" fill="#f5a623"/>
+      <!-- Bottom arrow - Growth (green) -->
+      <polygon points="60,104 48,88 55,88 55,72 65,72 65,88 72,88" fill="#217346"/>
+      <!-- Center circle -->
+      <circle cx="60" cy="60" r="16" fill="#fff" stroke="#1a237e" stroke-width="1.5"/>
+      <text x="60" y="56" text-anchor="middle" font-size="6" font-weight="900" fill="#c0392b" font-family="serif">DVR</text>
+      <text x="60" y="64" text-anchor="middle" font-size="5" font-weight="900" fill="#1a237e" font-family="serif">MIC</text>
+      <text x="60" y="71" text-anchor="middle" font-size="4" fill="#217346" font-family="serif">COT</text>
+      <!-- Outer text ring (abbreviated) -->
+      <text x="60" y="11" text-anchor="middle" font-size="5" fill="#1a237e" font-family="serif" font-weight="700">EDUCATION</text>
+      <text x="14" y="62" text-anchor="middle" font-size="4.5" fill="#c0392b" font-family="serif" font-weight="700" transform="rotate(-90,14,62)">SYMBIOSIS</text>
+      <text x="106" y="62" text-anchor="middle" font-size="4.5" fill="#f5a623" font-family="serif" font-weight="700" transform="rotate(90,106,62)">INDUSTRY</text>
+    </svg>
+
+    <div class="clg-text">
+      <div class="clg-top">DVR &amp; Dr. HS</div>
+      <div class="clg-name">MIC College of <em>Technology</em></div>
+      <div class="clg-auto">Autonomous Institution</div>
+    </div>
+
+    <div class="clg-right">
+      <span class="hd-live">🔴 LIVE</span>
+      <button class="hd-btn" onclick="openAdminModal()">⚙ Admin</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ STUDENT FORM ══ -->
+<div id="student-section">
+
+  <div class="hero">
+    <div class="hero-chip">🎓 DVR &amp; Dr.HS MIC College of Technology</div>
+    <h1>Late Comers <em>Entry</em> Form</h1>
+    <div class="hero-sub">Kanchikacherla Campus</div>
+    <p>Please fill in your details accurately. Fields marked <span style="color:var(--cgold)">*</span> are required.</p>
+    <div class="hero-date">📅 Today: <strong id="today-date"></strong></div>
+  </div>
+
+  <div class="form-wrap">
+    <div class="form-card">
+      <div class="form-title">📋 <strong>LATE COMERS ENTRY FORM</strong></div>
+
+      <div class="suc" id="suc-screen">
+        <div class="suc-ic">✅</div>
+        <h2>Entry Recorded!</h2>
+        <p>Your late entry has been submitted successfully.<br/>Please proceed to your class.</p>
+        <button class="sub-again" onclick="resetForm()">➕ Submit Another Entry</button>
+      </div>
+
+      <form id="late-form" autocomplete="off" onsubmit="submitForm(event)" novalidate>
+        <div class="fg">
+          <label><span class="dot"></span>Name as per SSC <span class="req">*</span></label>
+          <input type="text" id="f-name" placeholder="Enter your full name as in SSC certificate" required autocorrect="off" autocapitalize="words"/>
+        </div>
+        <div class="row2">
+          <div class="fg">
+            <label><span class="dot" style="background:var(--cgold)"></span>HTNO / Roll No <span class="req">*</span></label>
+            <input type="text" id="f-htno" placeholder="e.g. 23H71A0101" required autocorrect="off" autocapitalize="characters"/>
+          </div>
+          <div class="fg">
+            <label><span class="dot" style="background:var(--cblue)"></span>Branch <span class="req">*</span></label>
+            <div class="sw">
+              <select id="f-branch" required>
+                <option value="" disabled selected>Select Branch</option>
+                <option value="MECH">MECH</option><option value="EEE">EEE</option>
+                <option value="ECE">ECE</option><option value="CSE">CSE</option>
+                <option value="IT">IT</option><option value="BED">BED</option>
+                <option value="AIML">AIML</option><option value="AIDS">AIDS</option>
+                <option value="CIVIL">CIVIL</option><option value="MBA">MBA</option>
+                <option value="MCA">MCA</option><option value="DIPLOMA">DIPLOMA</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="fg">
+            <label><span class="dot" style="background:var(--cgreen)"></span>Year of Study <span class="req">*</span></label>
+            <div class="sw">
+              <select id="f-year" required>
+                <option value="" disabled selected>Select Year</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label><span class="dot"></span>Area / Place <span class="req">*</span></label>
+            <input type="text" id="f-area" placeholder="e.g. Kanchikacherla" required autocorrect="off" autocapitalize="words"/>
+          </div>
+        </div>
+        <div class="fg">
+          <label><span class="dot" style="background:var(--cgreen)"></span>Parent Mobile Number <span class="req">*</span></label>
+          <input type="tel" id="f-phone" placeholder="e.g. 9876543210" required inputmode="numeric" autocomplete="tel"/>
+        </div>
+        <button type="submit" class="sub-btn" id="sub-btn">🚀 Submit Late Entry</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="qr-sec">
+    <div class="qr-card">
+      <h4>📲 Scan QR to Open Form</h4>
+      <div id="qrcode"></div>
+      <div class="qr-url" id="qr-url"></div>
+    </div>
+  </div>
+
+</div><!-- /student-section -->
+
+<!-- ══ ADMIN EXCEL SHELL ══ -->
+<div id="admin-sec">
+<div class="xl-shell">
+
+  <div class="xl-tbar">
+    <div class="xl-wbs">
+      <button class="xl-wb c" onclick="logoutAdmin()" title="Logout"></button>
+      <button class="xl-wb m"></button>
+      <button class="xl-wb x"></button>
+    </div>
+    <span class="xl-tc">Late Comers Log — DVR &amp; Dr.HS MIC.xlsx</span>
+    <span class="xl-tr">Excel</span>
+  </div>
+
+  <div class="xl-rtabs">
+    <button class="xl-rtab on">Home</button>
+    <button class="xl-rtab">Insert</button>
+    <button class="xl-rtab">Data</button>
+    <button class="xl-rtab">View</button>
+  </div>
+
+  <div class="xl-rbar">
+    <button class="xl-rbtn g" onclick="exportXLSX()"><span class="ri">📥</span>Download<br/>.xlsx</button>
+    <button class="xl-rbtn" onclick="exportCSV()"><span class="ri">📄</span>Export<br/>CSV</button>
+    <div class="xl-rdiv"></div>
+    <button class="xl-rbtn" onclick="loadRecords()"><span class="ri">🔄</span>Refresh</button>
+    <button class="xl-rbtn" onclick="clearFilters()"><span class="ri">🗑️</span>Clear</button>
+    <div class="xl-rdiv"></div>
+    <button class="xl-rbtn" onclick="sortBy('name')"><span class="ri">🔤</span>A→Z</button>
+    <button class="xl-rbtn" onclick="sortBy('branch')"><span class="ri">🏷️</span>Branch</button>
+    <button class="xl-rbtn" onclick="sortBy('year')"><span class="ri">📚</span>Year</button>
+    <button class="xl-rbtn" onclick="sortBy('timestamp')"><span class="ri">🕐</span>Time</button>
+    <div class="xl-rdiv"></div>
+    <button class="xl-rbtn" style="color:#c0392b;" onclick="logoutAdmin()"><span class="ri">🚪</span>Logout</button>
+  </div>
+
+  <!-- Filters with date mode -->
+  <div class="xl-fb">
+    <button class="dm-btn" id="dm-btn" onclick="toggleDateMode()">📅 Range Mode</button>
+    <div id="sgl-grp">
+      <span class="fl">Date:</span>
+      <input type="date" class="di" id="filter-date"/>
+    </div>
+    <div id="rng-grp">
+      <span class="fl">From:</span>
+      <input type="date" class="di" id="filter-from"/>
+      <span class="fl">To:</span>
+      <input type="date" class="di" id="filter-to"/>
+    </div>
+    <span class="fl">🏢</span>
+    <select id="filter-branch">
+      <option value="">All Branches</option>
+      <option value="MECH">MECH</option><option value="EEE">EEE</option>
+      <option value="ECE">ECE</option><option value="CSE">CSE</option>
+      <option value="IT">IT</option><option value="BED">BED</option>
+      <option value="AIML">AIML</option><option value="AIDS">AIDS</option>
+      <option value="CIVIL">CIVIL</option><option value="MBA">MBA</option>
+      <option value="MCA">MCA</option><option value="DIPLOMA">DIPLOMA</option>
+    </select>
+    <span class="fl">📚</span>
+    <select id="filter-year">
+      <option value="">All Years</option>
+      <option value="1st Year">1st Year</option>
+      <option value="2nd Year">2nd Year</option>
+      <option value="3rd Year">3rd Year</option>
+      <option value="4th Year">4th Year</option>
+    </select>
+    <button class="xl-ap" onclick="loadRecords()">▶ Apply</button>
+  </div>
+
+  <!-- Legend -->
+  <div class="xl-leg">
+    <span style="font-size:.63rem;font-weight:800;color:#217346">LEGEND:</span>
+    <div class="li"><div class="lb lb-dup"></div>Duplicate HTNO (same day)</div>
+    <div class="li"><div class="lb lb-week"></div>3+ days in a week (same HTNO)</div>
+    <div class="li"><div class="lb lb-abs"></div>Absent status</div>
+    <div class="li"><div class="lb lb-wrn"></div>Warned status</div>
+  </div>
+
+  <!-- Stats -->
+  <div class="xl-stats">
+    <span class="stt">Total: <span class="stv" id="stat-total">—</span></span>
+    <span class="stt">Filtered: <span class="stv" id="stat-br">—</span></span>
+    <span class="stt" id="dup-stat"></span>
+    <span class="stt" id="wk-stat"></span>
+    <span class="stt">Date: <span class="stv" id="stat-date">—</span></span>
+    <span class="stt">Branch: <span class="stv" id="stat-bname">All</span></span>
+  </div>
+
+  <!-- Formula bar -->
+  <div class="xl-fxbar">
+    <div class="xl-nb" id="xl-nb">A1</div>
+    <div class="xl-fx"><i>fx</i></div>
+    <div class="xl-fv" id="xl-fv">Select a row to preview data</div>
+  </div>
+
+  <!-- Spreadsheet -->
+  <div class="xl-gw">
+    <table class="xls">
+      <thead>
+        <tr class="xl-cr">
+          <th class="co"></th>
+          <th>A</th><th>B</th><th>C</th><th>D</th>
+          <th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th>
+        </tr>
+        <tr class="xl-hr">
+          <th class="rn">1</th>
+          <th onclick="sortBy('timestamp')">📅 Date &amp; Time<span class="sa">⬍</span></th>
+          <th onclick="sortBy('name')">👤 Name (SSC)<span class="sa">⬍</span></th>
+          <th onclick="sortBy('htno')">🎫 HTNO<span class="sa">⬍</span></th>
+          <th onclick="sortBy('branch')">🏢 Branch<span class="sa">⬍</span></th>
+          <th onclick="sortBy('year')">📚 Year<span class="sa">⬍</span></th>
+          <th>📍 Area</th>
+          <th>📞 Parent Mobile</th>
+          <th>🗓 Date</th>
+          <th>🏷 Status</th>
+          <th class="ach">⚙ Actions</th>
+        </tr>
+      </thead>
+      <tbody id="xl-tbody">
+        <tr><td colspan="12" class="xl-lm"><span class="xsp"></span>Loading from Firebase…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="xl-tabs">
+    <div class="xl-st on">📋 Late Comers Log</div>
+    <div class="xl-st off">📊 Summary</div>
+    <div class="xl-st off">📈 Stats</div>
+  </div>
+  <div class="xl-sb">
+    <span>Ready</span>
+    <span>Rows: <b id="xl-rc">0</b></span>
+    <span>COUNT: <b id="xl-cnt">0</b></span>
+  </div>
+</div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="modal-ov" id="admin-modal">
+  <div class="modal">
+    <button class="mc" onclick="closeAdminModal()">✕</button>
+    <h3>🔐 <em>Admin Login</em></h3>
+    <p>Enter super-user credentials to open the Excel dashboard.</p>
+    <div class="mf">
+      <label>Username</label>
+      <input type="text" id="modal-user" placeholder="superadmin" autocorrect="off" autocapitalize="none"/>
+    </div>
+    <div class="mf">
+      <label>Password</label>
+      <input type="password" id="modal-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')loginAdmin()"/>
+    </div>
+    <div id="modal-err"></div>
+    <button class="mbtn" onclick="loginAdmin()">📊 Open Spreadsheet →</button>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div class="modal-ov" id="del-modal">
+  <div class="modal" style="border-color:rgba(192,57,43,.5)">
+    <button class="mc" onclick="closeDelModal()">✕</button>
+    <h3>🗑 <em>Delete Record?</em></h3>
+    <p>This action cannot be undone. The record will be permanently removed from Firebase.</p>
+    <div class="del-preview" id="del-prev"></div>
+    <button class="mbtn danger" onclick="confirmDelete()">🗑 Yes, Delete Permanently</button>
+    <button class="mbtn cancel" onclick="closeDelModal()" style="margin-top:6px;">Cancel</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ══ INIT ══
+const todayStr=new Date().toLocaleDateString('en-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+document.getElementById('today-date').textContent=todayStr;
+const todayISO=new Date().toISOString().split('T')[0];
+
+// ══ QR ══
+const pageURL=window.location.href.split('#')[0];
+document.getElementById('qr-url').textContent=pageURL;
+new QRCode(document.getElementById('qrcode'),{
+  text:pageURL,width:160,height:160,
+  colorDark:'#1a237e',colorLight:'#ffffff',
+  correctLevel:QRCode.CorrectLevel.H
+});
+
+// ══ TOAST ══
+function showToast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=(type==='success'?'✅ ':'❌ ')+msg;
+  t.className=`toast ${type} show`;
+  setTimeout(()=>{t.className='toast';},3500);
+}
+
+// ══ ADMIN ══
+const AU='superadmin',AP='mic@2024';
+function openAdminModal(){document.getElementById('admin-modal').classList.add('open');setTimeout(()=>document.getElementById('modal-user').focus(),120);}
+function closeAdminModal(){document.getElementById('admin-modal').classList.remove('open');document.getElementById('modal-err').textContent='';}
+function loginAdmin(){
+  const u=document.getElementById('modal-user').value.trim();
+  const p=document.getElementById('modal-pass').value;
+  if(u===AU&&p===AP){closeAdminModal();showAdminDashboard();}
+  else document.getElementById('modal-err').textContent='⚠ Invalid credentials. Try again.';
+}
+function logoutAdmin(){document.getElementById('admin-sec').classList.remove('show');document.getElementById('student-section').style.display='';}
+function showAdminDashboard(){
+  document.getElementById('student-section').style.display='none';
+  document.getElementById('admin-sec').classList.add('show');
+  document.getElementById('filter-date').value=todayISO;
+  document.getElementById('filter-from').value=todayISO;
+  document.getElementById('filter-to').value=todayISO;
+  loadRecords();
+}
+
+// ══ DATE MODE TOGGLE ══
+let rangeMode=false;
+function toggleDateMode(){
+  rangeMode=!rangeMode;
+  const btn=document.getElementById('dm-btn');
+  document.getElementById('sgl-grp').classList.toggle('hide',rangeMode);
+  document.getElementById('rng-grp').classList.toggle('show',rangeMode);
+  btn.textContent=rangeMode?'📅 Single Date':'📅 Range Mode';
+}
+
+// ══ FORM SUBMIT ══
+async function submitForm(e){
+  e.preventDefault();
+  const n=document.getElementById('f-name').value.trim();
+  const h=document.getElementById('f-htno').value.trim();
+  const b=document.getElementById('f-branch').value;
+  const y=document.getElementById('f-year').value;
+  const a=document.getElementById('f-area').value.trim();
+  const p=document.getElementById('f-phone').value.trim();
+  if(!n||!h||!b||!y||!a||!p){showToast('Please fill all required fields','error');return;}
+  if(!/^[0-9A-Za-z]{10}$/.test(h)){showToast('HTNO must be exactly 10 characters','error');return;}
+  if(!/^[6-9][0-9]{9}$/.test(p)){showToast('Enter valid 10-digit mobile number','error');return;}
+  const btn=document.getElementById('sub-btn');
+  btn.disabled=true;btn.textContent='⏳ Submitting…';
+  const data={name:n,htno:h.toUpperCase(),branch:b,year:y,area:a,phone:p,date:todayISO,status:'Late',
+    timestamp:window._firebaseReady?window._fbModules.serverTimestamp():new Date().toISOString()};
+  if(window._firebaseReady){
+    try{
+      const{collection,addDoc}=window._fbModules;
+      await addDoc(collection(window._db,'late_comers'),data);
+      showSuc();showToast('Entry submitted successfully!');
+    }catch(err){showToast('Error: '+err.message,'error');}
+  }else{setTimeout(showSuc,500);showToast('Firebase connecting…','error');}
+  btn.disabled=false;btn.textContent='🚀 Submit Late Entry';
+}
+function showSuc(){document.getElementById('late-form').style.display='none';document.getElementById('suc-screen').classList.add('show');}
+function resetForm(){document.getElementById('late-form').reset();document.getElementById('late-form').style.display='';document.getElementById('suc-screen').classList.remove('show');}
+
+// ══ DATA ══
+const BRANCHES=['MECH','EEE','ECE','CSE','IT','BED','AIML','AIDS','CIVIL','MBA','MCA','DIPLOMA'];
+let allRecords=[],sortCol='timestamp',sortAsc=true;
+let pendDelId=null;
+
+// ══ LOAD ══
+async function loadRecords(){
+  const tbody=document.getElementById('xl-tbody');
+  tbody.innerHTML='<tr><td colspan="12" class="xl-lm"><span class="xsp"></span>Fetching from Firebase…</td></tr>';
+  const fBr=document.getElementById('filter-branch').value;
+  const fYr=document.getElementById('filter-year').value;
+  let dateLabel='',datesToFetch=[];
+  if(!rangeMode){
+    const fd=document.getElementById('filter-date').value||todayISO;
+    dateLabel=fd;datesToFetch=[fd];
+  } else {
+    const from=document.getElementById('filter-from').value||todayISO;
+    const to=document.getElementById('filter-to').value||todayISO;
+    dateLabel=from+' → '+to;
+    let cur=new Date(from);const end=new Date(to);
+    while(cur<=end){datesToFetch.push(cur.toISOString().split('T')[0]);cur.setDate(cur.getDate()+1);}
+  }
+  document.getElementById('stat-date').textContent=dateLabel;
+  document.getElementById('stat-bname').textContent=fBr||'All';
+  if(!window._firebaseReady){tbody.innerHTML='<tr><td colspan="12" class="xl-lm" style="color:red">⚠ Firebase not ready. Refresh page.</td></tr>';return;}
+  try{
+    const{collection,getDocs,query,where}=window._fbModules;
+    let allFetched=[];
+    for(const d of datesToFetch){
+      const q=query(collection(window._db,'late_comers'),where('date','==',d));
+      const snap=await getDocs(q);
+      snap.forEach(doc=>allFetched.push({id:doc.id,...doc.data()}));
+    }
+    document.getElementById('stat-total').textContent=allFetched.length;
+    let records=[...allFetched];
+    if(fBr) records=records.filter(r=>r.branch===fBr);
+    if(fYr) records=records.filter(r=>r.year===fYr);
+    allRecords=records;
+    renderSheet(records,allFetched);
+    document.getElementById('stat-br').textContent=records.length;
+  }catch(err){tbody.innerHTML=`<tr><td colspan="12" class="xl-lm" style="color:red">⚠ ${err.message}</td></tr>`;}
+}
+
+// ══ DETECT DUPLICATES ══
+function detectDups(records){
+  const m={};records.forEach(r=>{const k=r.htno+'__'+r.date;m[k]=(m[k]||0)+1;});
+  const s=new Set();records.forEach(r=>{if(m[r.htno+'__'+r.date]>1)s.add(r.id);});return s;
+}
+
+// ══ DETECT WEEKLY REPEATS (3+ distinct days in any 7-day window) ══
+function detectWeekly(all){
+  const hm={};
+  all.forEach(r=>{if(!r.htno||!r.date)return;if(!hm[r.htno])hm[r.htno]=new Set();hm[r.htno].add(r.date);});
+  const ws=new Set();
+  Object.entries(hm).forEach(([ht,dates])=>{
+    const sorted=[...dates].sort();
+    for(let i=0;i<sorted.length;i++){
+      const base=new Date(sorted[i]),end=new Date(base);end.setDate(end.getDate()+6);
+      let cnt=0;
+      for(let j=i;j<sorted.length;j++){if(new Date(sorted[j])<=end)cnt++;else break;}
+      if(cnt>=3){all.filter(r=>r.htno===ht).forEach(r=>ws.add(r.id));break;}
+    }
+  });return ws;
+}
+
+// ══ RENDER ══
+function renderSheet(records,allFetched){
+  const tbody=document.getElementById('xl-tbody');
+  document.getElementById('xl-rc').textContent=records.length;
+  document.getElementById('xl-cnt').textContent=records.length;
+  const dupSet=detectDups(records);
+  const wkSet=detectWeekly(allFetched||records);
+  const dc=records.filter(r=>dupSet.has(r.id)).length;
+  const wc=records.filter(r=>wkSet.has(r.id)&&!dupSet.has(r.id)).length;
+  document.getElementById('dup-stat').innerHTML=dc>0?`<span class="dp-badge">⚠ ${dc} Dup${dc>1?'s':''}</span>`:'';
+  document.getElementById('wk-stat').innerHTML=wc>0?`<span class="wk-badge">🔴 ${wc} Weekly</span>`:'';
+  if(!records.length){tbody.innerHTML='<tr><td colspan="12"><div class="xl-empty"><span>🔍</span>No records for selected filters.</div></td></tr>';return;}
+  const sorted=[...records].sort((a,b)=>{
+    let va=a[sortCol]||'',vb=b[sortCol]||'';
+    if(sortCol==='timestamp'){const ta=va?.toDate?va.toDate():new Date(va||0);const tb=vb?.toDate?vb.toDate():new Date(vb||0);return sortAsc?ta-tb:tb-ta;}
+    return sortAsc?String(va).localeCompare(String(vb)):String(vb).localeCompare(String(va));
+  });
+  tbody.innerHTML=sorted.map((r,i)=>{
+    const ts=r.timestamp?.toDate?r.timestamp.toDate().toLocaleString('en-IN'):(r.timestamp||'—');
+    const yr=r.year||'';
+    const yc=yr.startsWith('1')?'y1':yr.startsWith('2')?'y2':yr.startsWith('3')?'y3':'y4';
+    const isDup=dupSet.has(r.id),isWk=wkSet.has(r.id)&&!isDup;
+    const rc=isDup?'dup-r':isWk?'wk-r':'';
+    const st=r.status||'Late';
+    const sc=st==='Late'?'s-late':st==='Absent'?'s-absent':st==='Warned'?'s-warned':'s-present';
+    const mk=isDup?' 🔁':isWk?' 🔴':'';
+    return `<tr class="${rc}" onclick="selRow(this,${i})">
+      <td class="rn">${i+2}</td>
+      <td class="xlc ts">${ts}${mk}</td>
+      <td class="xlc" style="font-weight:700;min-width:135px">${r.name||'—'}</td>
+      <td class="xlc ht">${r.htno||'—'}</td>
+      <td class="xlc ${r.branch||''}">${r.branch||'—'}</td>
+      <td class="xlc ${yc}" style="font-weight:600">${yr||'—'}</td>
+      <td class="xlc">${r.area||'—'}</td>
+      <td class="xlc">${r.phone||'—'}</td>
+      <td class="xlc dt">${r.date||'—'}</td>
+      <td class="xlc sc ${sc}">
+        <select onchange="updateStatus('${r.id}',this.value,this)" onclick="event.stopPropagation()">
+          <option value="Late"${st==='Late'?' selected':''}>🕐 Late</option>
+          <option value="Absent"${st==='Absent'?' selected':''}>❌ Absent</option>
+          <option value="Warned"${st==='Warned'?' selected':''}>⚠ Warned</option>
+          <option value="Present"${st==='Present'?' selected':''}>✅ Present</option>
+        </select>
+      </td>
+      <td class="xlc" onclick="event.stopPropagation()">
+        <div class="ac">
+          <button class="del-btn" onclick="openDelModal('${r.id}','${(r.name||'').replace(/'/g,"\\'")}','${r.htno||''}')">🗑 Del</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function selRow(tr,i){
+  document.querySelectorAll('#xl-tbody tr').forEach(r=>r.classList.remove('sel'));
+  tr.classList.add('sel');
+  const r=allRecords[i];
+  document.getElementById('xl-nb').textContent=`A${i+2}`;
+  document.getElementById('xl-fv').textContent=r?`${r.name||''} | ${r.htno||''} | ${r.branch||''} | ${r.year||''} | ${r.area||''} | ${r.phone||''} | Status: ${r.status||'Late'}`:'';
+}
+
+function sortBy(col){if(sortCol===col)sortAsc=!sortAsc;else{sortCol=col;sortAsc=true;}renderSheet(allRecords,allRecords);}
+function clearFilters(){
+  rangeMode=false;
+  document.getElementById('dm-btn').textContent='📅 Range Mode';
+  document.getElementById('sgl-grp').classList.remove('hide');
+  document.getElementById('rng-grp').classList.remove('show');
+  document.getElementById('filter-date').value=todayISO;
+  document.getElementById('filter-from').value=todayISO;
+  document.getElementById('filter-to').value=todayISO;
+  document.getElementById('filter-branch').value='';
+  document.getElementById('filter-year').value='';
+  loadRecords();
+}
+
+// ══ UPDATE STATUS ══
+async function updateStatus(id,newSt,sel){
+  const td=sel.closest('td');
+  td.className=`xlc sc ${newSt==='Late'?'s-late':newSt==='Absent'?'s-absent':newSt==='Warned'?'s-warned':'s-present'}`;
+  const rec=allRecords.find(r=>r.id===id);if(rec)rec.status=newSt;
+  if(!window._firebaseReady){showToast('Demo mode','error');return;}
+  try{
+    const{doc,updateDoc}=window._fbModules;
+    await updateDoc(doc(window._db,'late_comers',id),{status:newSt});
+    showToast(`Status → ${newSt}`);
+  }catch(err){showToast('Update failed: '+err.message,'error');}
+}
+
+// ══ DELETE ══
+function openDelModal(id,name,htno){
+  pendDelId=id;
+  document.getElementById('del-prev').innerHTML=`<b>Name:</b> ${name}<br/><b>HTNO:</b> ${htno}`;
+  document.getElementById('del-modal').classList.add('open');
+}
+function closeDelModal(){document.getElementById('del-modal').classList.remove('open');pendDelId=null;}
+async function confirmDelete(){
+  if(!pendDelId){closeDelModal();return;}
+  if(!window._firebaseReady){showToast('Firebase not ready','error');closeDelModal();return;}
+  try{
+    const{doc,deleteDoc}=window._fbModules;
+    await deleteDoc(doc(window._db,'late_comers',pendDelId));
+    allRecords=allRecords.filter(r=>r.id!==pendDelId);
+    renderSheet(allRecords,allRecords);
+    showToast('Record deleted successfully');
+  }catch(err){showToast('Delete failed: '+err.message,'error');}
+  closeDelModal();
+}
+
+// ══ EXPORT XLSX ══
+function exportXLSX(){
+  if(!allRecords.length){showToast('No records to export','error');return;}
+  const wb=XLSX.utils.book_new();
+  const h=['#','Date & Time','Name (as per SSC)','HTNO / Roll No','Branch','Year of Study','Area / Place','Parent Mobile','Date','Status'];
+  const rows=allRecords.map((r,i)=>{
+    const ts=r.timestamp?.toDate?r.timestamp.toDate().toLocaleString('en-IN'):(r.timestamp||'');
+    return[i+1,ts,r.name||'',r.htno||'',r.branch||'',r.year||'',r.area||'',r.phone||'',r.date||'',r.status||'Late'];
+  });
+  const ws=XLSX.utils.aoa_to_sheet([h,...rows]);
+  ws['!cols']=[{wch:4},{wch:22},{wch:26},{wch:14},{wch:10},{wch:12},{wch:20},{wch:16},{wch:12},{wch:10}];
+  XLSX.utils.book_append_sheet(wb,ws,'Late Comers Log');
+  const sd=[
+    ['DVR & Dr.HS MIC College of Technology — Kanchikacherla'],[''],
+    ['BRANCH-WISE SUMMARY'],['Branch','Total'],
+    ...BRANCHES.map(b=>[b,allRecords.filter(r=>r.branch===b).length]),
+    [],['YEAR-WISE SUMMARY'],['Year','Total'],
+    ['1st Year',allRecords.filter(r=>r.year==='1st Year').length],
+    ['2nd Year',allRecords.filter(r=>r.year==='2nd Year').length],
+    ['3rd Year',allRecords.filter(r=>r.year==='3rd Year').length],
+    ['4th Year',allRecords.filter(r=>r.year==='4th Year').length],
+    [],['STATUS SUMMARY'],['Status','Count'],
+    ['Late',allRecords.filter(r=>(r.status||'Late')==='Late').length],
+    ['Absent',allRecords.filter(r=>r.status==='Absent').length],
+    ['Warned',allRecords.filter(r=>r.status==='Warned').length],
+    ['Present',allRecords.filter(r=>r.status==='Present').length],
+    [],['TOTAL RECORDS',allRecords.length],
+    ['Generated On',new Date().toLocaleString('en-IN')],
+  ];
+  const ws2=XLSX.utils.aoa_to_sheet(sd);
+  ws2['!cols']=[{wch:26},{wch:14}];
+  XLSX.utils.book_append_sheet(wb,ws2,'Summary');
+  const fd=rangeMode?(document.getElementById('filter-from').value||todayISO)+'_to_'+(document.getElementById('filter-to').value||todayISO):(document.getElementById('filter-date').value||todayISO);
+  XLSX.writeFile(wb,`LateComers_${fd}.xlsx`);
+  showToast('Excel file downloaded!');
+}
+
+// ══ EXPORT CSV ══
+function exportCSV(){
+  if(!allRecords.length){showToast('No records','error');return;}
+  const h=['#','Date','Name','HTNO','Branch','Year','Area','Parent Mobile','Status'];
+  const rows=allRecords.map((r,i)=>{
+    const ts=r.timestamp?.toDate?r.timestamp.toDate().toLocaleString('en-IN'):(r.timestamp||'');
+    return[i+1,ts,r.name,r.htno,r.branch,r.year,r.area,r.phone,r.status||'Late'];
+  });
+  const csv=[h,...rows].map(row=>row.map(c=>`"${c||''}"`).join(',')).join('\n');
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download=`LateComers_${todayISO}.csv`;
+  a.click();showToast('CSV exported!');
+}
+
+if(window.location.hash==='#admin')openAdminModal();
+</script>
+</body>
+</html>
